@@ -1,0 +1,543 @@
+{
+  "date": "2026-12-16",
+  "strategy": "History-preserving subtree imports; source files unchanged",
+  "sources": [
+    {
+      "repository": "Mohammadmsh84/IML-HW01-Gaussian-Geometry-and-Bayesian-Decision",
+      "branch": "main",
+      "commit": "b5deaf307c77790a0a5d4833d084e761431d9593",
+      "tree": "bc26556f8faf5619cc2ed8c69eedc3ad494e5572",
+      "directory": "IML-HW01-Gaussian-Geometry-and-Bayesian-Decision",
+      "files": {
+        ".gitignore": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "df5753049e3aa717bba607a5d69fd53432794de0"
+        },
+        "README.md": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c990dfd3104205fca2c1d2ee2f9fbe190cf5d638"
+        },
+        "docs/numerical-outputs.md": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8714b947c2a77cb4ecb3715b19eac30df8e4fa61"
+        },
+        "docs/theoretical-work.md": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "52da7362c4e2e5559a926526f6e2c3b8f3c56bc2"
+        },
+        "notebooks/assignment_template.ipynb": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "12a35c0fdcfa4ec28f5d9c4d261f9051b7e643e7"
+        },
+        "notebooks/completed.ipynb": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f35a78d0fb12957ce2ba84207923ae356d22b1ae"
+        },
+        "reports/theory-assignment.pdf": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "440f6527f9d55670216869be2c8e1168bca07f46"
+        },
+        "reports/theory-solution.pdf": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "69a92b7f765fbb8f2be34563ef0070eabd3b39aa"
+        },
+        "requirements.txt": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "126a6dabba12849629f6d79f1d9ee84e58a025cb"
+        },
+        "results/cell-012-figure-01.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c692e21b0e7246c25bda898d6af3e9cd20d58f58"
+        },
+        "results/cell-033-figure-01.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "20b5b4913d4a2d3cfe3f3d9e1463f3fd1e6bd97b"
+        },
+        "results/cell-033-figure-02.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "26e4f2724b87ba0b0f5ac90adc34a7f60d0eb8b1"
+        },
+        "results/cell-047-figure-01.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "54a0b1bd16508379994a22e60bab07aae8631a1f"
+        },
+        "results/cell-053-figure-01.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "de41a40564ff4d76c30b16f145ccb74156518d2f"
+        },
+        "results/cell-062-figure-01.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "09e467a2214bf60cba433a900d10f46d2858c263"
+        },
+        "results/cell-069-figure-01.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f6125f2fcd41e5f088d0e97ae4494ae5a130cbf3"
+        },
+        "results/cell-072-figure-01.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a8a80242467f8c2c3be7dce2411a221ca573151f"
+        },
+        "results/cell-080-figure-01.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0ea888f625916bc96e4d251b340c49ef60dcd702"
+        },
+        "results/cell-089-figure-01.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1273edb6a67e124284f3db91e3d279a68182b0dd"
+        },
+        "results/cell-089-figure-02.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "cb803a67845fdce45de8b06e1b439e7821a92956"
+        },
+        "results/cell-095-figure-01.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "dca017040e5e92646546ae08a1b2263dffc87948"
+        },
+        "results/cell-098-figure-01.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "44d3d12f2dcbb547ecae08a6454ff5e1bf426857"
+        },
+        "results/cell-105-figure-01.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "098720861b7c7fe2fdf63c1ad1193d5f95656ace"
+        },
+        "results/cell-105-figure-02.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "112fb99f56f131b1a2857ec9519acb702d515e84"
+        },
+        "results/cell-109-figure-01.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6d0d102427c5358f8733cdb85ddf16985f6af54e"
+        },
+        "results/cell-120-figure-01.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "639f8069bcc2ad14606532ca3a09226e676602e6"
+        },
+        "results/cell-127-figure-01.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c8bfc880bf2585daba75493854a72b16f4ed0648"
+        },
+        "results/cell-129-figure-01.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f477aa674813b2839950fabb30349f345b8f8ae3"
+        },
+        "results/cell-137-figure-01.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "faffacf57e53ee5546ea361826df158081b0da82"
+        },
+        "results/cell-145-figure-01.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b750da5f9d1de8822f29322bd39fcb82fe810c6b"
+        },
+        "results/cell-148-figure-01.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "52f2b88a0045f09b69a759b8bb2b2f0e82495d87"
+        },
+        "src/solution.py": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9d099eeb91024fe51daae9977f40e85269bb88d8"
+        }
+      }
+    },
+    {
+      "repository": "Mohammadmsh84/IML-HW02-Statistical-Estimation-and-Optimization",
+      "branch": "main",
+      "commit": "e27ecf06c8ddafb67440e4e6e788b483c1cd995f",
+      "tree": "6a3e84048f16cb991f2611316f2bc0d6c8018791",
+      "directory": "IML-HW02-Statistical-Estimation-and-Optimization",
+      "files": {
+        ".gitignore": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "df5753049e3aa717bba607a5d69fd53432794de0"
+        },
+        "README.md": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "fe8848aa343e396c9fb077ee061b632c599c1d9e"
+        },
+        "docs/numerical-outputs.md": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9fbb4a155442399179a4d55655845abaf9b6255d"
+        },
+        "docs/theoretical-work.md": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "88f185d984cd2ac63b9f1b98e98994abbf9bf5ae"
+        },
+        "notebooks/assignment_template.ipynb": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d6de9e429afeb71234200e7a54a23f46486cd977"
+        },
+        "notebooks/completed.ipynb": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c397755c2162f62b1f216a8ee3fb9f67efcb692c"
+        },
+        "reports/computational-report.pdf": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4b593494399b7dbf9bbb6c4f08f19f59c3969455"
+        },
+        "reports/theory-assignment.pdf": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "566c15ab5bf70355fed82383b1fe7a8deb2dabd1"
+        },
+        "reports/theory-solution.pdf": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0f20130e05b695092dd4f669811243184d7e401c"
+        },
+        "requirements.txt": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "02352cc0bfb8b632c151ebf23752c7b60063fb24"
+        },
+        "results/q1a_nll.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e620f1f21669bbb3a3d160075281e25b08133a76"
+        },
+        "results/q1c1_posterior_densities.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d3cfab2a649a6cd385ff852b0692884540c9de00"
+        },
+        "results/q1c2_mse.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ad2ea5ebac12b85920bbd272c30bab30a7631579"
+        },
+        "results/q1d_grid_density.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f8a3557ef200105de3416f7b95939b2ef59561b1"
+        },
+        "results/q1e_predictive_pmf.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "615606ab4058fdd8900e2823cc56816c1137c6c5"
+        },
+        "results/q2b_eigen_coordinates.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a1e1c37bbd36826ad2e55f62234b025d15f2842e"
+        },
+        "results/q2b_eigenvectors.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6f500614d89bd314d0f9a31e70c844b2d5989683"
+        },
+        "results/q2c_transform_comparison.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a27004d88ee567ddbfbed86612d8b29d388318ee"
+        },
+        "results/q2d_conditioning.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ab8edbcec1a10ce11b0933710dbcab766617ba93"
+        },
+        "results/q3b_gd_d10.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "14c01fce5d92fd4e07ed5fa19c113a69650ede98"
+        },
+        "results/q3b_gd_d2.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2472efd5c8cf8711f7056f5db58d2ce8eccf58c6"
+        },
+        "results/q3c_contours_paths.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "18a6aca3c4d922a5a1131ad3f4a4ae08766b0ac6"
+        },
+        "results/q3c_gd_newton_d10.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "60548b0d8df615881e88a2e45872862e31e516b2"
+        },
+        "results/q3c_gd_newton_d2.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f9d1e9ce82fb246adae65f7536fb2950d878b648"
+        },
+        "results/q3d_gd_stability.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5b3fa4ae324cb644e7a99f58dc386a77e2056b14"
+        },
+        "results/q3d_momentum_k1.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "90071f4aa49ea43218b5db5b6c51858149538943"
+        },
+        "results/q3d_momentum_k100.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "11d34587661504446333df3677abb7aa4434aa43"
+        },
+        "results/q3d_momentum_trajectories.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c033f8ee9711ffd3aff4d5a5a4f44063cfe4ffb6"
+        },
+        "results/q3e_sgd_k1.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e95e5d70421dff6b0826114645acc096862a75d0"
+        },
+        "results/q3e_sgd_k100.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a5aa06b85d62a7bf328609f3cc9aa95ba8262f98"
+        },
+        "results/q4c_kkt_sensitivity.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9ee672ab5b5d33ec4475e43eb4cac54f38be4980"
+        },
+        "results/results.json": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c84eaaded716a9e109fd30e81908517d4ec958ae"
+        },
+        "src/solution.py": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f11b2d2827a677f3cf3650d24f7e8554b5dba43c"
+        }
+      }
+    },
+    {
+      "repository": "Mohammadmsh84/IML-HW03-Regression-Classification-and-Regularization",
+      "branch": "main",
+      "commit": "4ed185ea28f816b5e7da8a3a8fee14be76b75ff7",
+      "tree": "19b7940dd4848042721e078ee36d4ecb1d5ff1e4",
+      "directory": "IML-HW03-Regression-Classification-and-Regularization",
+      "files": {
+        ".gitignore": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "df5753049e3aa717bba607a5d69fd53432794de0"
+        },
+        "README.md": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d50b4cb65020178339688a5afcbe3a0d3b3a691b"
+        },
+        "docs/numerical-outputs.md": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "25b62220cf58c30d62c29b71106f6d1251c68af3"
+        },
+        "docs/theoretical-work.md": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0f276be0ec5a6e27a798ded9ce4e844cd763bc80"
+        },
+        "notebooks/assignment_template.ipynb": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d8c077f7343d6a5fd5897c1a5606189e55c5acae"
+        },
+        "notebooks/completed.ipynb": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "076e0b93acef5c1cfecbf3415c193fa42418670c"
+        },
+        "reports/theory-assignment.pdf": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c5a91779ff89caa8ee49344fce334306613b15b6"
+        },
+        "reports/theory-solution.pdf": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "317436bd8acd1cc1a2adffa35c24fd4ac1a1d042"
+        },
+        "requirements.txt": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a58ebdb7ce3b9acda2be4ffaa9d0e56a54244a92"
+        },
+        "results/cell-008-figure-01.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0bc5b3719cf9e3b6befb9856976289fe42eed941"
+        },
+        "results/cell-010-figure-01.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3fdfc81fb78d6f053d359aa82e4ec0e8e938a90b"
+        },
+        "results/cell-013-figure-01.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9e926c1639c6ae02c61820f5b8bd568260898be5"
+        },
+        "results/cell-014-figure-01.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "edfd3815ef4670c654a5d34f5aff9a9f7943a4a3"
+        },
+        "results/cell-017-figure-01.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "bf11e81ae1b5230e6ec7e2a8bdb3db9773be4ee7"
+        },
+        "results/cell-019-figure-01.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d2e5f51cd37cbe31ad219393feb2163b620367d0"
+        },
+        "results/cell-019-figure-02.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "50942d1cc774acf8c37aa184df1d0a8d58c8bb6c"
+        },
+        "results/cell-019-figure-03.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a5b46a9523dff1760af7bfc36c90813072bc2692"
+        },
+        "results/cell-019-figure-04.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4ca36888a769c924b45cf90cb454101d56b1141d"
+        },
+        "results/cell-019-figure-05.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c7d75a84791bc49579b188b47b84dae444eb2508"
+        },
+        "results/cell-019-figure-06.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d4e40b4473fff3f3cd1fdd15b664bb912fcc510a"
+        },
+        "results/cell-019-figure-07.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "93c4044939713353c4bbf672e6b2d193cbcdd142"
+        },
+        "results/cell-022-figure-01.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4c65ed28907d619fe2ee3288db22a3fa97f99a5f"
+        },
+        "results/cell-023-figure-01.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d42b022663eeb3df74d6394601dd4d7949c94ac1"
+        },
+        "results/cell-027-figure-01.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ab9ebd3f41ba2eed724d823b6ecb6de7c0e68320"
+        },
+        "results/cell-027-figure-02.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "efbdc1cb7a84bd5292089ea3ae9dbbea404620a8"
+        },
+        "results/cell-031-figure-01.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "455bff16d74e57ca9ad01cde7a80ca06a06f7092"
+        },
+        "results/cell-031-figure-02.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "30d3321901686c4a381428fb7be8a1ddfafd0d59"
+        },
+        "results/cell-034-figure-01.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "03bab35a3be63d64528544a519d7c1c925bc4bf2"
+        },
+        "results/cell-034-figure-02.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "75b352b476d3db252e50f98b8b8df03d4be23263"
+        },
+        "results/cell-034-figure-03.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b8aba9b414657bd4685a76c5f045d0c2bc958abf"
+        },
+        "results/cell-038-figure-01.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4decbec54c2941e8b10d0056a2a1d52013d8fd3e"
+        },
+        "results/cell-038-figure-02.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2d1f2a692f16d9515f6e0a1265fcd1bf87cf8367"
+        },
+        "results/cell-042-figure-01.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6407e12d68ade9251949280857a60f7930ad13d9"
+        },
+        "results/cell-042-figure-02.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5f16ecb01e60c7bb69dcdbc6b2dca2edea747c78"
+        },
+        "results/cell-042-figure-03.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1e65c0009c32600a19b96e6e611e799710e8b7d0"
+        },
+        "results/cell-046-figure-01.png": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c24b0cb77bfc64b3f91851beb0521a30f7a6f89b"
+        },
+        "src/solution.py": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6f799ed9d7a1d58a7359c116540ef3f96f026c79"
+        }
+      }
+    }
+  ]
+}
