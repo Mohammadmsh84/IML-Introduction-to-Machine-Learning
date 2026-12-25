@@ -1,0 +1,367 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm,headheight=14pt]{geometry}
+\usepackage{fontspec}
+\setmainfont[Path=fonts/,UprightFont=Arad-Regular.ttf,BoldFont=Arad-Bold.ttf,ItalicFont=Arad-Regular.ttf,BoldItalicFont=Arad-Bold.ttf]{Arad}
+\setsansfont[Path=fonts/,UprightFont=Arad-Regular.ttf,BoldFont=Arad-Bold.ttf]{Arad}
+\usepackage{amsmath,amssymb,booktabs,graphicx,array,xcolor,fancyhdr,hyperref}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={IML Homework 4 - Neural Networks},pdfauthor={Mohammad Mahdi Shamsaei}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{Introduction to Machine Learning - HW4}\fancyhead[R]{402101996}\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\CE}{\operatorname{CE}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\centering\vspace*{18mm}
+{\large Sharif University of Technology\\Department of Electrical Engineering\par}
+\vspace{22mm}
+{\Huge\bfseries Introduction to Machine Learning\par}
+\vspace{7mm}{\LARGE Homework 4: Neural Networks\par}
+\vspace{5mm}{\Large Computational Assignment Report\par}
+\vspace{22mm}
+{\Large Mohammad Mahdi Shamsaei\\Student ID: 402101996\par}
+\vspace{15mm}{\large Instructor: Dr. S. Amini\\Fall 2026\par}
+\vfill
+\begin{minipage}{.9\textwidth}
+\textbf{Scope.} This report follows the supplied notebook in order: a manually differentiated MLP, gradient propagation in deep networks, NumPy convolution and pooling, and a controlled MLP/CNN translation experiment. All results are from executed code with the prescribed data partitions, seeds, and training budgets. The notebook retains its original 49 cells and includes all answers and outputs.
+\end{minipage}
+\vspace{12mm}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\section*{1. Learning the spiral with a manually differentiated MLP}
+\subsection*{1(a) Geometry, initialization, and parameter count}
+The supplied spiral data contain 1,200 points in three classes. The fixed train/validation/test sizes are 720/240/240, with 240 training examples per class. I initialize each weight matrix independently using a local Gaussian RNG with standard deviation $s/\sqrt{n_{\rm in}}$ and use zero biases, all in float64. For $[2,64,64,3]$, the parameter count is
+\[
+(2\cdot64+64)+(64\cdot64+64)+(64\cdot3+3)=4,547.
+\]
+
+
+\begin{center}\includegraphics[width=.52\linewidth]{../results/q1a_spiral.png}
+\par\smallskip{\small The three spiral classes in the training split.}\end{center}
+
+\subsection*{1(b) Stable activations and cross-entropy}
+Sigmoid uses separate branches for positive and negative inputs; tanh uses NumPy's stable implementation. ReLU has derivative zero at the origin. Activations apply only to hidden layers. With $m_n=\max_c z_{nc}$, I compute
+\[
+L=\frac1N\sum_n\left[\log\sum_c\exp(z_{nc}-m_n)-(z_{ny_n}-m_n)\right],\qquad
+\frac{\partial L}{\partial z_{nc}}=\frac{p_{nc}-\mathbf1[c=y_n]}{N}.
+\]
+This avoids $\log(0)$ when an unlikely class probability underflows. The requested extreme logits give finite mean CE 
+1000.6566308438. Independent rowwise logit shifts leave both loss and gradient unchanged, and the gradient rows sum to zero within floating-point tolerance.
+
+\subsection*{1(c) Reverse-mode differentiation and numerical audit}
+For $J=L+\frac\lambda2\sum_l\|W_l\|_F^2$, the cached input $H_{l-1}$ gives $\nabla W_l=H_{l-1}^{T}\Delta_l+\lambda W_l$ and $\nabla b_l=\sum_n\Delta_{ln}$. The upstream signal is multiplied by $W_l^T$ and then by the preceding activation derivative. Biases are not regularized. All 27 scalar parameters of $[2,4,3]$ are checked with centered differences at $10^{-5}$, seed 7, and the first six training examples.
+
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+Activation & lambda & Max W relative error & Max b relative error \\
+\midrule
+tanh & 0.0 & 1.157e-10 & 3.811e-11 \\
+tanh & 0.1 & 8.365e-11 & 3.811e-11 \\
+relu & 0.0 & 1.261e-10 & 4.868e-11 \\
+relu & 0.1 & 8.880e-11 & 4.868e-11 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The errors use the prescribed tensor norm comparison and are all below $10^{-6}$. The minimum absolute hidden preactivation is 2.412e-03; no ReLU kink perturbation is needed.
+
+\clearpage\subsection*{1(d) Fixed-protocol optimization}
+Mini-batch SGD reshuffles with local seed $\text{seed}+100$ every epoch. Each update uses the complete old parameter list to compute gradients, then updates all weights and biases. Both runs use 250 epochs, batch 64, learning rate 0.12, $\lambda=10^{-4}$, and seed 42. The histories record unregularized CE and accuracy after each epoch. The prescribed final epoch is reported rather than a test-selected checkpoint.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Model & Train CE & Val CE & Val accuracy & Test accuracy \\
+\midrule
+Linear & 0.84259 & 0.87445 & 47.08\% & 42.50\% \\
+ReLU MLP & 0.00532 & 0.00849 & 99.58\% & 100.00\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}\includegraphics[width=.70\linewidth]{../results/q1d_learning_curves.png}
+\par\smallskip{\small Train and validation cross-entropy, using the fixed 250-epoch protocol.}\end{center}
+
+
+\begin{center}\includegraphics[width=.87\linewidth]{../results/q1d_decision_regions.png}
+\par\smallskip{\small Common-grid decision regions; overlaid samples are from validation.}\end{center}
+
+\subsection*{1(e) Interpretation}
+Comparing two affine class scores yields a straight boundary, so linear softmax cannot follow the alternating spiral arms. Hidden ReLUs produce piecewise-linear curved regions. Identity hidden activations collapse to one affine map and cannot remove that restriction. A small gradient-check error verifies local derivatives on the audited fixture; it does not guarantee optimization quality or generalization.
+
+The largest measured validation error rate among the three radial bands is in Inner r < 0.35, with 1 errors in 72 examples (1.39\%). Noisy angles can bring different arms close enough to create difficult local boundaries.
+
+\clearpage\section*{2. Diagnosing vanishing gradients in deep MLPs}
+\subsection*{2(a) Input preparation}
+The digits data are the supplied UCI 8-by-8 images, not MNIST. The fixed splits contain 1,078/359/360 examples. I divide by 16, flatten to 64 float64 features, and subtract the training feature mean from all splits. No variance scaling or validation-derived statistic is used.
+
+
+\begin{center}\includegraphics[width=.68\linewidth]{../results/q2a_digits.png}
+\par\smallskip{\small One raw training example from each digit class.}\end{center}
+
+\subsection*{2(b) Initialization gradient profiles}
+For each depth $d\in\{2,6\}$ and activation, I use $[64]+[48]d+[10]$ with scale 1 and seeds 11, 22, 33. Every evaluation uses the same first 64 training examples and no regularization. The per-layer RMS is $g_l=\|\nabla W_l\|_F/\sqrt{|W_l|}$. Unlike a raw Frobenius norm, this removes the automatic growth with the square root of tensor size and compares per-weight derivative scale.
+
+
+\begin{center}\includegraphics[width=.94\linewidth]{../results/q2b_gradient_profiles.png}
+\par\smallskip{\small Median RMS weight gradients; the last layer is the output layer.}\end{center}
+
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule
+Hidden depth & Activation & Median first/last RMS \\
+\midrule
+2 & sigmoid & 1.65065e-02 \\
+2 & tanh & 4.60341e-01 \\
+2 & relu & 5.19061e-01 \\
+6 & sigmoid & 3.64714e-05 \\
+6 & tanh & 4.30852e-01 \\
+6 & relu & 5.70962e-01 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The summary is the median of the three seedwise first/last ratios. Individual seed values are saved in the notebook and in the accompanying CSV.
+
+\clearpage\subsection*{2(c) Saturation and initialization scale}
+Using six hidden layers, seed 11, and the same 64-example probe, I count the fraction of hidden preactivations satisfying $|\phi'(a)|<0.05$ at scales 0.25, 1, and 3. All three heatmaps use a common color range.
+
+
+\noindent\begin{minipage}[t]{.60\linewidth}\vspace{0pt}
+\begin{center}\includegraphics[width=\linewidth]{../results/q2c_derivative_heatmaps.png}
+\par\smallskip{\small Layerwise fractions below the derivative threshold.}\end{center}
+\end{minipage}\hfill\begin{minipage}[t]{.37\linewidth}\vspace{0pt}
+
+
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule
+Activation & Scale & First/last RMS gradient \\
+\midrule
+sigmoid & 0.25 & 2.61490e-08 \\
+sigmoid & 1.0 & 3.64714e-05 \\
+sigmoid & 3.0 & 2.94901e-03 \\
+tanh & 0.25 & 4.23514e-01 \\
+tanh & 1.0 & 4.30852e-01 \\
+tanh & 3.0 & 1.23302e+00 \\
+relu & 0.25 & 5.89640e-01 \\
+relu & 1.0 & 5.70962e-01 \\
+relu & 3.0 & 2.68096e-01 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{minipage}
+A zero ReLU derivative counts an inactive unit for a particular input. Even inactivity on all 64 probe inputs does not establish a permanently dead unit: other inputs or later weight updates may activate it. This probe does not retrain the models.
+\subsection*{2(d) Actual learning under controlled settings}
+All six-hidden-layer models use seed 11, scale 1, 50 epochs, learning rate 0.08, batch 64, and no regularization. The initialization draws and mini-batch order are controlled across activations. Test performance is not computed for this study.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Activation & Train CE & Val CE & Train accuracy & Val accuracy \\
+\midrule
+sigmoid & 2.30380 & 2.30363 & 9.93\% & 10.03\% \\
+tanh & 0.02401 & 0.13108 & 99.91\% & 95.82\% \\
+relu & 0.00364 & 0.14490 & 100.00\% & 96.10\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}\includegraphics[width=.98\linewidth]{../results/q2d_deep_learning.png}
+\par\smallskip{\small Clean training and validation CE for the fixed activation comparison.}\end{center}
+
+\subsection*{2(e) Diagnosis}
+Sigmoid derivatives are at most $1/4$. Repeated products of activation and weight Jacobians can attenuate early gradients even when most units are not saturated. Small initialization adds weak weight factors; larger weights may strengthen propagation while also driving sigmoid/tanh into saturation. The ratio tables, derivative heatmaps, and learning curves describe these competing effects. ReLU removes the uniform $1/4$ bound on active paths but does not prevent unfavorable singular values, inactive paths, vanishing gradients, or explosion. At scales 0.25 and 1, the sigmoid threshold fractions are zero in all six layers, yet its depth-6 first/last ratio remains tiny. This directly demonstrates attenuation without threshold-defined saturation. At scale 3, saturation grows, especially for tanh. ReLU fractions are identical across positive scales because zero biases and positive homogeneity preserve activation signs at initialization. These fixed hyperparameters and one training seed do not establish a universally best activation.
+
+\clearpage\section*{3. Implementing convolution and pooling}
+\subsection*{3(a) Multi-channel cross-correlation}
+For NCHW inputs, I implement cross-correlation without a kernel flip. Symmetric padding is applied first; only the output spatial indices are looped over, with batch and filter contractions vectorized. For kernel size $(k_h,k_w)$,
+\[
+H_o=\left\lfloor\frac{H+2p-k_h}{s}\right\rfloor+1,\qquad
+W_o=\left\lfloor\frac{W+2p-k_w}{s}\right\rfloor+1.
+\]
+The 3-by-3 input $1,\ldots,9$ with an all-ones 2-by-2 filter produces $\left[\begin{smallmatrix}12&16\\24&28\end{smallmatrix}\right]$. The rectangular supplied fixture at stride 2, pad 1 produces shape $(2,3,3,4)$.
+\subsection*{3(b) Backward accumulation and finite differences}
+At one output location, write the input patch as $P_n$ and upstream derivative as $U_{nd}$. The contributions are
+\[
+\nabla K_d\mathrel{+}=\sum_n U_{nd}P_n,\qquad
+\nabla P_n\mathrel{+}=\sum_d U_{nd}K_d,\qquad
+\nabla b_d\mathrel{+}=\sum_n U_{nd}.
+\]
+Contributions to overlapping input patches are added. Padding is cropped after accumulation, with a separate zero-padding case to avoid an empty crop. Centered differences use $L=\sum OU$, fixed $U$ from seed 8, and step $10^{-5}$.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Tensor & Flat index & Analytic derivative & Numerical derivative & Abs error \\
+\midrule
+X & 0 & 4.9777875 & 4.9777875 & 3.94e-10 \\
+X & 70 & -4.7712172 & -4.7712172 & 1.97e-10 \\
+X & 139 & 1.7411192 & 1.7411192 & 6.85e-11 \\
+K & 0 & -2.5721092 & -2.5721092 & 2.26e-11 \\
+K & 18 & -3.2826152 & -3.2826152 & 7.12e-11 \\
+K & 35 & -0.1855119 & -0.1855119 & 2.47e-11 \\
+b & 0 & -7.9378341 & -7.9378341 & 4.43e-10 \\
+b & 1 & 3.4289621 & 3.4289621 & 1.52e-10 \\
+b & 2 & 1.0967236 & 1.0967236 & 1.37e-10 \\
+\bottomrule
+\end{tabular}
+\end{center}
+All nine checks pass absolute tolerance $10^{-7}$ and relative tolerance $10^{-5}$.
+\subsection*{3(c) Pooling and independent oracle tests}
+Both pooling modes use square windows without padding and drop incomplete windows. Max pooling routes a tie to the first maximum in row-major order. Average pooling divides the derivative by the window area. Both accumulate overlapping-window gradients. The tied all-ones 2-by-2 case produces input gradient $[1,0;0,0]$ for max and 0.25 everywhere for average with unit upstream derivative.
+
+Only this part uses PyTorch as an independent float64 oracle. Entire outputs and all gradients are compared, including input, kernel, and bias for convolution.
+
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+Operator & Stride & Pad & Largest absolute discrepancy \\
+\midrule
+conv & 1 & 0 & 3.553e-15 \\
+conv & 1 & 1 & 5.329e-15 \\
+conv & 2 & 1 & 3.553e-15 \\
+max pool & 1 & 0 & 0.000e+00 \\
+avg pool & 1 & 0 & 0.000e+00 \\
+max pool & 2 & 0 & 0.000e+00 \\
+avg pool & 2 & 0 & 0.000e+00 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Every oracle test passes absolute and relative tolerances $10^{-9}$.
+
+\clearpage\subsection*{3(d) Feature maps, equivariance, and pooling}
+The first training digit labeled 3 is placed in the middle of a 16-by-16 canvas and moved one pixel right without wrapping. The two fixed Sobel-style filters are applied at stride 1, pad 1, and their signed outputs are max-pooled with 2-by-2 stride-2 windows. The figure uses a shared signed color scale.
+
+
+\begin{center}\includegraphics[width=.99\linewidth]{../results/q3d_equivariance_maps.png}
+\par\smallskip{\small Original/shifted digit, two signed feature maps, and their pooled versions.}\end{center}
+
+The aligned shared-region maximum error is 0.000e+00.
+
+
+\begin{center}\includegraphics[width=.69\linewidth]{../results/q3d_pooling_impulses.png}
+\par\smallskip{\small A shift inside a pooling window preserves the output; crossing the boundary changes it.}\end{center}
+
+\subsection*{3(e) Weight sharing and spatial behavior}
+The convolution fixture has $3\cdot2\cdot3\cdot2+3=39$ trainable parameters. Its 70 input entries map to 36 output entries per image. A fully connected affine map therefore needs $70\cdot36+36=2,556$ parameters. Sharing a filter across spatial positions avoids independently learning each local mapping.
+
+Convolution is translation-equivariant in the aligned shared region: shifting the input shifts the response. The finite canvas and padding still require attention at boundaries. Pooling can preserve an isolated maximum when it moves within one window, but crossing a window boundary changes its pooled location. Stride-2 pooling does not guarantee invariance to every one-pixel shift.
+
+\clearpage\section*{4. When digits move: CNNs and robustness}
+\subsection*{4(a) Controlled translation benchmark}
+The renderer divides raw pixels by 16 and inserts each 8-by-8 image at $(4+dy,4+dx)$ in a CPU float32 tensor of shape $(N,1,16,16)$. Shifts are integer pairs in $[-4,4]$. Exact placement and total intensity are verified, including the extreme corners; no wrapping, interpolation, or clipping occurs. Evaluation uses one centered rendering at distance zero and the four cardinal shifts at each distance 1--4.
+
+
+\begin{center}\includegraphics[width=.72\linewidth]{../results/q4a_translation_benchmark.png}
+\par\smallskip{\small Training examples centered and shifted by (3,-4).}\end{center}
+
+\subsection*{4(b) Comparable architectures and training loop}
+The MLP uses Flatten, Linear(256,24), ReLU, and Linear(24,10). In the CNN, Conv(1,8,3) and Conv(8,16,3) are each followed by ReLU. MaxPool(2) precedes Conv(16,24,3) and another ReLU. AdaptiveAvgPool(2-by-2), flattening, and Linear(96,10) produce the logits. Every convolution uses padding 1. Both models return ten raw logits.
+
+\begin{center}\small
+\begin{tabular}{llr}
+\toprule
+Network & Layerwise parameter counts & Total \\
+\midrule
+MLP & 6,168 + 250 & 6418 \\
+CNN & 80 + 1,168 + 3,480 + 970 & 5698 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Their parameter difference is 11.22\% relative to the larger model, below the required 15\%.
+
+Training uses Adam with learning rate 0.003, batch 64, 20 epochs, and seed 42 on CPU. A dedicated seed-142 NumPy RNG shuffles example IDs; an independent seed-242 RNG draws augmentation shifts uniformly from $[-3,3]$ along each axis. Both augmented architectures receive the same ordered IDs and shifts. Non-augmented models always receive centered images. Evaluation is batched with gradients disabled and uses a sample-weighted mean CE.
+
+After every epoch, clean training and clean validation CE/accuracy are stored. The best clean-validation accuracy wins; a strict greater-than comparison retains the earliest epoch on a tie. State tensors are cloned and restored before returning the model. Test performance is excluded from selection.
+
+\clearpage\subsection*{4(c) The two-by-two factorial experiment}
+Each condition uses the same 20-epoch budget and original training examples. The table records CPU wall-clock time and clean-validation checkpoint selection.
+
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+Condition & Seconds & Selected epoch & Clean val accuracy \\
+\midrule
+MLP centered & 1.10 & 20 & 94.71\% \\
+MLP augmented & 0.48 & 18 & 39.00\% \\
+CNN centered & 3.21 & 20 & 89.97\% \\
+CNN augmented & 3.38 & 20 & 83.29\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}\includegraphics[width=.86\linewidth]{../results/q4c_factorial_learning.png}
+\par\smallskip{\small Clean train/validation histories; stars mark the selected checkpoints.}\end{center}
+
+All plotted histories evaluate centered images, including the training histories of augmented models. Checkpoints use only clean validation accuracy.
+
+\subsection*{4(d) Paired robustness metrics}
+After freezing all four checkpoints, I evaluate the same 360 original test digits in every prescribed direction. For predictions $\hat y_{di}$ at a distance with $D$ directions,
+\begin{align*}
+\text{mean accuracy}&=\frac1{DN}\sum_{d,i}\mathbf1[\hat y_{di}=y_i],\\
+\text{robust accuracy}&=\frac1N\sum_i\prod_d\mathbf1[\hat y_{di}=y_i],\\
+\text{consistency}&=\frac1{DN}\sum_{d,i}\mathbf1[\hat y_{di}=\hat y_{0i}].
+\end{align*}
+Robust accuracy requires every direction to be correct. Consistency can reward a consistently wrong classifier and is one at distance zero.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Condition & Clean & Dist-4 mean & Dist-4 robust & Dist-4 consistency \\
+\midrule
+MLP centered & 94.72\% & 10.62\% & 0.00\% & 11.04\% \\
+MLP augmented & 37.50\% & 11.88\% & 0.00\% & 10.14\% \\
+CNN centered & 86.67\% & 13.54\% & 0.00\% & 12.85\% \\
+CNN augmented & 83.61\% & 70.21\% & 30.83\% & 72.22\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+
+\clearpage\subsection*{4(d), continued: directional failures}
+The confusion matrix below is for the centered-trained CNN when every test digit is moved four pixels right. Each row represents the true class and sums to its test-class count. The examples below use exactly the same shift.
+
+
+\begin{center}\includegraphics[width=.59\linewidth]{../results/q4d_confusion_right4.png}
+\par\smallskip{\small Centered-trained CNN, right-by-four test condition.}\end{center}
+
+There are 210 test digits under this shift for which the centered MLP is wrong and the augmented CNN is correct. The first three in fixed test order are shown.
+
+
+\begin{center}\includegraphics[width=.89\linewidth]{../results/q4d_paired_failures.png}
+\par\smallskip{\small Paired cases with the true label and both model predictions.}\end{center}
+
+These are selected examples illustrating the paired comparison. They are not an additional validation set and do not replace the aggregate robustness statistics. No settings are changed after inspecting the test outputs.
+
+\clearpage\subsection*{4(e) Analysis and discussion}
+\begin{center}\includegraphics[width=.80\linewidth]{../results/q4d_robustness.png}
+\par\smallskip{\small Mean accuracy and correctness in every direction versus translation distance.}\end{center}
+Architecture and augmentation are separated by comparisons within the corresponding fixed regime. At distance four, the descriptive differences in mean accuracy are:
+
+\begin{center}\small
+\begin{tabular}{lr}
+\toprule
+Fixed-regime comparison & Distance-4 mean difference \\
+\midrule
+CNN minus MLP, centered & +2.92 pp \\
+CNN minus MLP, augmented & +58.33 pp \\
+Augmented minus centered, MLP & +1.25 pp \\
+Augmented minus centered, CNN & +56.67 pp \\
+\bottomrule
+\end{tabular}
+\end{center}
+Augmentation changes MLP clean-test accuracy from 94.72\% to 37.50\% and CNN clean-test accuracy from 86.67\% to 83.61\%. Within the fixed 20-epoch budget, the augmented MLP underfits the expanded position range. The augmented CNN retains more clean accuracy and gains much more shifted accuracy. Augmentation does not uniformly improve every metric here. Clean accuracy evaluates the distribution represented by the validation criterion. Shift robustness evaluates a changed input distribution. Strong clean accuracy alone does not ensure that the same digit remains correctly classified after translation. Robust accuracy is stricter than directional mean accuracy because one failing direction is enough to reject an original example.
+
+Shared CNN filters support feature reuse at multiple locations. Nevertheless, zero padding, finite image boundaries, stride-2 max-pooling phase, and the 2-by-2 adaptive pooling grid retain position dependence. This architecture does not enforce exact translation invariance. Augmentation exposes each model to the specified random translations and can improve tolerance within and near that range.
+
+Distance four lies outside the training shift range $[-3,3]$ on either axis. Performance there measures limited extrapolation on clean, unoccluded, integer-translated digits. It is not evidence of robustness to arbitrary translations, clipping, rotations, scaling, realistic backgrounds, or other domain shifts. A key limitation is the single seed and small low-resolution dataset; this experiment provides no repeated-seed confidence interval.
+
+\section*{Reproduction and completeness}
+The notebook preserves the original 49 cells, question sequence, IDs, signatures, seeds, and data partitions. Every assessed code cell has been executed, and the original datasets remain byte-identical to the ZIP. Saved figures and metrics are generated directly by the notebook. The package also contains the four selected state dictionaries, CSV tables, a source export, and a rich-output execution helper.
+
+Run the notebook with its datasets directory beside it, or execute \texttt{python src/run\_notebook.py} from the computational directory. The helper evaluates the same cells in one IPython namespace and captures actual rich outputs without requiring a TCP kernel server. The exact library versions are pinned in \texttt{requirements.txt}. Build this report with \texttt{python build\_report.py} from this directory. The helper uses Tectonic or XeLaTeX and embeds the complete Arad fonts, respecting their no-subsetting flag. The regular/bold files and their SIL Open Font License are included.
+
+The recorded environment is Python 3.12.16, NumPy 2.3.5, and PyTorch 2.7.1+cpu. Computation uses two CPU threads. Wall-clock time is hardware-dependent, and small numerical variations can occur across library versions or CPU backends.
+
+\end{document}

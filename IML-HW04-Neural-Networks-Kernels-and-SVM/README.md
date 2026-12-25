@@ -5,7 +5,23 @@
 
 This assignment connects neural-network differentiation with convolution, dropout, positive semidefinite kernels, and SVM duality. The original four-page handwritten submission is preserved together with the six-page question sheet. The English companion below derives every requested result and explains the steps behind the handwritten formulas.
 
-## Read the solutions
+## Computational assignment: executed notebook and experiments
+
+The computational companion is organized under [computational/](computational/README.md). It preserves all 49 original notebook cells and their IDs and completes the four questions in order: NumPy MLP/backpropagation, vanishing gradients, NumPy convolution/pooling with independent audits, and paired MLP/CNN translation robustness.
+
+**Student:** Mohammad Mahdi Shamsaei · **ID:** 402101996
+
+- [Completed original notebook with saved outputs](computational/IML_CHW4.ipynb)
+- [Comprehensive English methods, results, and all 14 figures](computational/README.md)
+- [English report, PDF](computational/report/IML_HW4_Report_402101996.pdf) · [LaTeX source with Arad](computational/report/IML_HW4_Report_402101996.tex)
+- [Unchanged datasets](computational/datasets/) · [Selected checkpoints](computational/checkpoints/)
+- [Numerical outputs](computational/results/numerical-outputs.md) · [Machine-readable results](computational/results/metrics.json) · [Verification](computational/verification.json)
+
+The manual MLP gradient audits have maximum tensor relative error below 1.3e-10. Complete convolution and pooling outputs/gradients agree with PyTorch float64 within 5.4e-15. In the fixed translation experiment, the augmented CNN reaches 70.21% mean accuracy at distance four versus 13.54% for the centered-trained CNN. All checkpoint selection uses clean validation accuracy alone.
+
+![Held-out translation robustness](computational/results/q4d_robustness.png)
+
+## Read the theoretical solutions
 
 | Question | English explanation | Original handwritten page |
 | --- | --- | --- |
@@ -33,7 +49,7 @@ The original scan is kept unchanged. The typed explanations independently check 
 
 ## Reproduce the numerical checks
 
-The assignment is theoretical; the following small NumPy program checks the formulas without introducing an unrelated training experiment.
+The theoretical section uses the following small NumPy program to check its formulas. Training experiments for the separate computational assignment are provided under [computational/](computational/README.md).
 
 ```bash
 python -m pip install -r requirements.txt
@@ -47,3 +63,4 @@ It checks finite-difference gradients for softmax, a two-layer residual block, a
 ![Original handwritten page 1: softmax and CNN calculations](images/handwritten/page-01.png)
 
 See the [complete four-page gallery](docs/handwritten-gallery.md) for the remaining pages. All explanatory text in this folder is English; the original documents retain their original language and handwriting.
+

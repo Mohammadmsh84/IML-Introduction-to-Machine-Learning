@@ -1,0 +1,29 @@
+{
+  "original_cells": 49,
+  "completed_cells": 49,
+  "code_cells_executed": 18,
+  "cell_ids_types_and_order_preserved": true,
+  "original_question_text_preserved": true,
+  "function_signatures_preserved": true,
+  "all_code_cells_executed": true,
+  "saved_outputs_from_actual_execution": true,
+  "saved_notebook_png_outputs": 14,
+  "standalone_figure_count": 14,
+  "errors_in_outputs": 0,
+  "nbformat_schema_valid": true,
+  "dataset_sha256": {
+    "datasets/digits.npz": "43e8f864a32ebe84860396e76f53255a60c7ed34c12cf115fb18886d3d9af3ae",
+    "datasets/operator_fixture.npz": "ce2fee4a8d81b42ef90255bbe1ddb36fd3e7e2163a7dd0dd4dd174a1f95f1e71",
+    "datasets/spiral.npz": "e0671c418f3f843d367b533e9c36d2e53fa782c7bcceaf4cdffbfc7a3a6af355"
+  },
+  "gradient_audit_max_weight_error": 1.2607597421374407e-10,
+  "gradient_audit_max_bias_error": 4.8680665026599146e-11,
+  "convolution_max_finite_difference_abs_error": 4.431006672689364e-10,
+  "operator_oracle_max_abs_error": 5.329070518200751e-15,
+  "q4_checkpoint_count": 4,
+  "seeds_and_splits": "Prescribed values retained; split indices loaded from original unchanged NPZ files.",
+  "test_protocol": "Q1 fixed final epoch; Q2 no test evaluation; Q4 clean validation-only checkpoint selection, then frozen test evaluation.",
+  "pdf_pages": 11,
+  "pdf_arad_fonts_fully_embedded": true,
+  "pdf_visual_review": "All 11 pages reviewed; original Arad regular/bold embedded whole, with no subsetting."
+}
